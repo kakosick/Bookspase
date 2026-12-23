@@ -83,33 +83,45 @@ function setAuthMode(mode) {
 async function handleAuth(event) {
   event.preventDefault();
 
-  const email = $("authEmail").value.trim();
+  const email = $("authEmail").value.trim().toLowerCase();
   const password = $("authPassword").value;
   const button = $("authSubmit");
   const message = $("authMessage");
+  const mode = authMode;
 
   if (!email || !password) {
     message.textContent = "Заполни все поля.";
     return;
   }
 
+  if (password.length < 6) {
+    message.textContent = "Пароль должен содержать минимум 6 символов.";
+    return;
+  }
+
   button.disabled = true;
+  $("loginTab").disabled = true;
+  $("registerTab").disabled = true;
   button.textContent = "Подождите...";
+  message.textContent = "";
 
   try {
-    if (authMode === "register") {
+    if (mode === "register") {
       const { data, error } = await supabase.auth.signUp({
         email,
-        password
+        password,
+        options: {
+          emailRedirectTo: "https://kakosick.github.io/Bookspase/"
+        }
       });
 
       if (error) throw error;
 
       if (data.session) {
-        message.textContent = "Аккаунт создан!";
+        message.textContent = "Аккаунт создан. Добро пожаловать!";
       } else {
         message.textContent =
-          "Регистрация успешна! Проверь почту и подтверди Email.";
+          "Аккаунт создан! Открой письмо на почте и подтверди Email.";
       }
 
     } else {
@@ -123,9 +135,24 @@ async function handleAuth(event) {
 
   } catch (error) {
     console.error("Auth error:", error);
-    message.textContent = error.message || "Ошибка авторизации.";
+
+    if (error.message?.includes("Invalid login credentials")) {
+      message.textContent =
+        "Неверный Email или пароль. Проверь данные и подтверждение почты.";
+    } else if (error.message?.includes("Email not confirmed")) {
+      message.textContent =
+        "Сначала подтверди Email по ссылке в письме.";
+    } else if (error.message?.includes("User already registered")) {
+      message.textContent =
+        "Этот Email уже зарегистрирован. Переключись на вкладку «Вход».";
+    } else {
+      message.textContent = error.message || "Ошибка авторизации.";
+    }
+
   } finally {
     button.disabled = false;
+    $("loginTab").disabled = false;
+    $("registerTab").disabled = false;
     button.textContent =
       authMode === "login" ? "Войти" : "Зарегистрироваться";
   }
@@ -151,26 +178,12 @@ async function initAuth() {
   const { data, error } = await supabase.auth.getSession();
 
   if (error) {
-    console.error(error);
+    console.error("Session error:", error);
     showAuth();
     return;
   }
 
   currentUser = data.session?.user || null;
-
-  supabase.auth.onAuthStateChange((event, session) => {
-    currentUser = session?.user || null;
-
-    if (currentUser) {
-      hideAuth();
-      $("user-state").textContent = currentUser.email || "Аккаунт активен";
-      loadBooks();
-    } else {
-      books = [];
-      render();
-      showAuth();
-    }
-  });
 
   if (currentUser) {
     hideAuth();
@@ -179,7 +192,26 @@ async function initAuth() {
     await loadBooks();
   } else {
     showAuth();
+    render();
   }
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    setTimeout(async () => {
+      currentUser = session?.user || null;
+
+      if (currentUser) {
+        hideAuth();
+        $("user-state").textContent =
+          currentUser.email || "Аккаунт активен";
+
+        await loadBooks();
+      } else {
+        books = [];
+        render();
+        showAuth();
+      }
+    }, 0);
+  });
 }
 
 // ------------------------------
