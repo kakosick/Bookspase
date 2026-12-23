@@ -131,7 +131,37 @@
   <div class="toast" id="toast"></div>
   <script type="module" src="script.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+  <div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">B</div>
+    <h1>BookSpace<span>.</span></h1>
+    <p class="auth-description">Твоя личная библиотека начинается здесь.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab">Вход</button>
+      <button class="auth-tab" id="registerTab">Регистрация</button>
+    </div>
+
+    <form id="authForm">
+      <label class="field">
+        Email
+        <input type="email" id="authEmail"
+          placeholder="example@mail.com" required>
+      </label>
+
+      <label class="field">
+        Пароль
+        <input type="password" id="authPassword"
+          placeholder="Минимум 6 символов" minlength="6" required>
+      </label>
+
+      <button class="add-btn auth-submit" id="authSubmit" type="submit">
+        Войти
+      </button>
+    </form>
+
+    <p class="auth-message" id="authMessage"></p>
+  </div>
+</div>
 </body>
 </html>
