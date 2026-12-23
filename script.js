@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://hzijbnssxuyxkxtvwvrm.supabase.co";
-const SUPABASE_KEY = "ТВОЙ_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "sb_publishable_iwhRSfjW31r--gVrWOmclQ_gOkJmm0U";
 const BUCKET = "book-covers";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
