@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>BookSpace — моя библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>BookSpace<small>YOUR PERSONAL LIBRARY</small></span></a>
+      <div class="side-label">МЕНЮ</div>
+      <button class="nav-item active" data-view="library"><span>▤</span> Моя библиотека</button>
+      <button class="nav-item" data-view="all"><span>▣</span> Все книги</button>
+      <button class="nav-item" data-view="stats"><span>◷</span> Статистика</button>
+      <div class="sidebar-bottom">
+        <div class="profile-dot">B</div>
+        <div><strong>Моя коллекция</strong><small id="user-state">Подключение...</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">BookSpace</div>
+        <div class="top-actions">
+          <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти книгу или автора..."></label>
+          <button class="icon-btn" id="scanTopBtn" title="Сканировать книгу">▣</button>
+          <button class="add-btn" id="addTopBtn">＋ <span>Добавить книгу</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="libraryView">
+        <div class="welcome">
+          <div>
+            <div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div>
+            <h1>Моя библиотека<span>.</span></h1>
+            <p>Каждая книга — отдельная история. Собери свою коллекцию.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-moon"></div><div class="art-book b1"></div><div class="art-book b2"></div><div class="art-book b3"></div></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card"><span>ВСЕГО КНИГ</span><strong id="totalCount">0</strong><small>в твоей коллекции</small></div>
+          <div class="stat-card"><span>ХОЧУ ПРОЧИТАТЬ</span><strong id="wantCount">0</strong><small>ожидают своей очереди</small></div>
+          <div class="stat-card"><span>ЧИТАЮ</span><strong id="readingCount">0</strong><small>сейчас в процессе</small></div>
+          <div class="stat-card"><span>ПРОЧИТАНО</span><strong id="readCount">0</strong><small>завершённые истории</small></div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h2>Книжные полки</h2></div>
+          <button class="text-btn" id="viewAllBtn">Все книги →</button>
+        </div>
+        <div id="shelves" class="shelves">
+          <div class="empty-state"><div class="empty-icon">▤</div><h3>Твоя полка пока пуста</h3><p>Добавь первую книгу — и она появится здесь.</p><button class="add-btn" id="emptyAddBtn">＋ Добавить первую книгу</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="allView">
+        <div class="page-heading"><div class="eyebrow">КАТАЛОГ</div><h1>Все книги</h1><p>Вся твоя коллекция в одном месте.</p></div>
+        <div class="filter-row">
+          <button class="filter-chip active" data-filter="all">Все</button>
+          <button class="filter-chip" data-filter="want">Хочу прочитать</button>
+          <button class="filter-chip" data-filter="reading">Читаю</button>
+          <button class="filter-chip" data-filter="read">Прочитано</button>
+        </div>
+        <div id="allBooks" class="book-grid"></div>
+      </section>
+
+      <section class="view" id="statsView">
+        <div class="page-heading"><div class="eyebrow">ТВОЙ ПРОГРЕСС</div><h1>Статистика</h1><p>История твоего чтения.</p></div>
+        <div class="stats-large" id="statsDetails"></div>
+      </section>
+      <footer>BOOKSPACE <span>·</span> ТВОЯ ИСТОРИЯ В КНИГАХ</footer>
+    </main>
+  </div>
+
+  <!-- Add book modal -->
+  <div class="modal-backdrop" id="bookModal">
+    <div class="modal book-modal">
+      <button class="close-btn" data-close="bookModal">×</button>
+      <div class="eyebrow">НОВАЯ КНИГА</div>
+      <h2>Добавить в библиотеку</h2>
+      <p class="modal-intro">Отсканируй ISBN или сфотографируй книгу, затем проверь информацию.</p>
+      <div class="scan-actions">
+        <button class="scan-card" id="openScanner"><span class="scan-icon">▣</span><strong>Сканировать ISBN</strong><small>Наведи камеру на штрихкод</small></button>
+        <label class="scan-card upload-card"><span class="scan-icon">▧</span><strong>Сфотографировать</strong><small>Загрузить фото обложки</small><input type="file" id="coverInput" accept="image/*" capture="environment" hidden></label>
+      </div>
+      <div class="isbn-row"><input id="isbnInput" placeholder="Или введи ISBN вручную"><button class="secondary-btn" id="lookupIsbn">Найти</button></div>
+      <div class="form-divider"><span>ИНФОРМАЦИЯ О КНИГЕ</span></div>
+      <div class="cover-preview-wrap">
+        <div class="cover-preview" id="coverPreview"><span>ОБЛОЖКА</span></div>
+        <div class="cover-hint">Здесь появится обложка. Можно загрузить собственное фото.</div>
+      </div>
+      <div class="form-grid">
+        <label class="field full">Название книги<input id="titleInput" placeholder="Например, Идиот" required></label>
+        <label class="field full">Автор<input id="authorInput" placeholder="Фёдор Достоевский"></label>
+        <label class="field">Количество страниц<input id="pagesInput" type="number" min="1" placeholder="640"></label>
+        <label class="field">Цвет корешка<select id="spineColor"><option value="#7d3545">Бордовый</option><option value="#243c58">Тёмно-синий</option><option value="#315344">Тёмно-зелёный</option><option value="#b58a52">Песочный</option><option value="#393b42">Графитовый</option><option value="#765d82">Фиолетовый</option></select></label>
+        <label class="field full">Статус чтения<select id="statusInput"><option value="want">Хочу прочитать</option><option value="reading">Читаю</option><option value="read">Прочитано</option></select></label>
+      </div>
+      <div class="modal-footer"><button class="secondary-btn" data-close="bookModal">Отмена</button><button class="add-btn" id="saveBookBtn">Добавить на полку</button></div>
+      <div class="form-message" id="formMessage"></div>
+    </div>
+  </div>
+
+  <!-- Camera scanner -->
+  <div class="modal-backdrop" id="scannerModal">
+    <div class="modal scanner-modal">
+      <button class="close-btn" data-close="scannerModal">×</button>
+      <div class="eyebrow">СКАНЕР ISBN</div><h2>Найди книгу</h2>
+      <p class="modal-intro">Наведи камеру на штрихкод на задней стороне книги.</p>
+      <video id="cameraVideo" autoplay muted playsinline></video>
+      <p class="scanner-status" id="scannerStatus">Запрашиваем доступ к камере...</p>
+      <button class="secondary-btn" id="stopScanner">Закрыть сканер</button>
+    </div>
+  </div>
+
+  <!-- Book details -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal detail-modal">
+      <button class="close-btn" data-close="detailModal">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
