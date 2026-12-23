@@ -1,8 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 /* 1. ВСТАВЬ СЮДА ДАННЫЕ ИЗ SUPABASE: Project Settings -> API */
-const SUPABASE_URL = "ВСТАВЬТЕ_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "ВСТАВЬТЕ_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://hzijbnssxuyxkxtvwvrm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_iwhRSfjW31r--gVrWOmclQ_gOkJmm0U";
 const BUCKET = "book-covers";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ВСТАВЬТЕ");
