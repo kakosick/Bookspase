@@ -1548,7 +1548,7 @@ function bindEvents() {
 // ======================================================
 async function init() {
   try {
-    if (!SUPABASE_KEY || SUPABASE_KEY.includes("ВСТАВЬ_СЮДА")) {
+    if (!SUPABASE_KEY || SUPABASE_KEY.includes("sb_publishable_iwhRSfjW31r--gVrWOmclQ_gOkJmm0U")) {
       showAuth();
       showAuthMessage(
         "Сначала вставь Publishable key Supabase в script.js."
