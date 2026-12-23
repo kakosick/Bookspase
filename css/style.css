@@ -1,0 +1,81 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px 'Alegreya Sans',sans-serif;color:#efe4cc;background:radial-gradient(circle at 50% 0,#ffd9902e,transparent 70%),radial-gradient(#d4ac6226 2px,transparent 3px) 0 0/34px 34px,repeating-linear-gradient(90deg,transparent 0 46px,#ffffff0a 46px 48px),var(--wall,#1d332b)}
+h1,h2,.logo,.book span{font-family:Alegreya,serif}
+header{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#2b1a12}
+.logo{margin-right:auto;font-size:22px}
+main{max-width:1000px;margin:auto;padding:12px 16px 48px}
+h1{margin:8px 0;font-size:34px}
+.hint{opacity:.75}
+button{font:inherit;cursor:pointer;border:0;border-radius:4px;padding:9px 12px;background:#d4ac62;color:#24150d}
+button.ghost,.shelf-head button{background:none;color:inherit;border:1px solid #d4ac6280}
+section{margin-top:24px}
+.shelf-head{display:flex;justify-content:space-between;gap:8px}
+.shelf-head input{min-width:0;background:none;border:0;color:inherit;font:800 20px Alegreya,serif}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;min-height:232px;padding:0 12px;
+  background:linear-gradient(transparent 70%,#0005),linear-gradient(#0000,#0000);
+  border-bottom:20px solid;border-image:repeating-linear-gradient(92deg,var(--wood,#6b4228) 0 23px,#0004 24px,var(--wood,#6b4228) 27px 61px,#fff1 63px,var(--wood,#6b4228) 66px) 20;box-shadow:0 12px 14px -4px #0009}
+button.book{width:var(--w);height:var(--h);padding:8px 2px;flex:none;border-radius:3px 3px 1px 1px;background:var(--c) center/cover;color:#f5e8c8;
+  transform:rotate(var(--r));transform-origin:bottom;box-shadow:inset 6px 0 8px #fff2,inset -7px 0 9px #0007,3px 0 6px #0008;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+.book span,.book small{writing-mode:vertical-rl;overflow:hidden;max-height:70%;white-space:nowrap}
+.book small{max-height:30%;font-size:11px}
+button.book.cover{width:calc(var(--h) * .66)}
+.cover span,.cover small{writing-mode:horizontal-tb;white-space:normal;text-align:center}
+.book.ghost-book{position:fixed;z-index:9;pointer-events:none;margin:0}
+dialog{width:min(420px,94vw);border:0;border-radius:8px;background:#f0e5cd;color:#24150d}
+dialog label{display:grid;margin-bottom:8px}
+dialog input,dialog select{font:inherit;width:100%}
+dialog .ghost{color:#24150d}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#error{color:#8b1e2d}
+body[data-theme=academia]{--wall:#261a1d;--wood:#3c2418}
+body[data-theme=vintage]{--wall:#56603f;--wood:#8a6038}
+body[data-theme=minimal]{--wall:#444b4a;--wood:#b49470}
+body[data-theme=cozy]{--wall:#642b30;--wood:#7a4a2a}
+.tools{display:flex;gap:8px;flex-wrap:wrap}select{font:inherit;padding:6px}
+button.book.decor{width:66px;height:110px;padding:0;background:none;box-shadow:none;justify-content:flex-end;filter:drop-shadow(4px 4px 3px #0008)}
+header{flex-wrap:wrap}
+
+main{padding:8px 12px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:28px}
+#wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(340px*var(--s)),1fr));gap:0 8px}
+.shelf{display:block;position:relative;width:calc(340px*var(--s));height:calc(225px*var(--s) + 20px);min-height:0;margin:auto;padding:0}
+.shelf .book{position:absolute;bottom:0}
+button.book{width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s))}
+button.book.cover{width:calc(var(--h)*var(--s)*.66)}
+button.book.decor{width:calc(66px*var(--s));height:calc(110px*var(--s))}
+.decor svg{width:100%;height:100%}
+button,select,dialog input,.shot{min-height:44px}
+input,select{font-size:16px}
+nav{position:fixed;inset:auto 0 0;display:flex;gap:10px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#2b1a12;box-shadow:0 -4px 12px #0007}
+nav button{flex:1;max-width:160px}
+#scanBtn{flex:2;max-width:260px;font-weight:700;font-size:18px}
+dialog{max-height:88dvh}
+@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+#preview{display:block;max-height:140px;margin:0 auto 8px}
+#preview[hidden],#spineStep[hidden],#coverStep[hidden]{display:none}
+.shot{display:grid!important;place-items:center;background:#24463a;color:#fff;border-radius:6px;cursor:pointer}
+.shot input{position:absolute;opacity:0;width:1px}
+#scan button,#style .tools{margin:0 0 8px}
+
+#wall{display:block;width:calc(340px*var(--s) + 20px);margin:auto;border:10px solid #5a3520;border-top-width:16px;border-radius:10px 10px 4px 4px;box-shadow:0 18px 40px #000a;
+  background:repeating-linear-gradient(90deg,#0006 0 2px,#fff1 3px,transparent 5px 56px),repeating-linear-gradient(88deg,transparent 0 9px,#2a150833 10px 12px,transparent 13px 23px),var(--wood,#6b4228)}
+.shelf{margin:0;border-bottom-width:16px;box-shadow:inset 0 14px 18px -8px #000b,0 8px 10px -4px #000a}
+button:not(.book),.shot{border-radius:999px;background:linear-gradient(#f0d08a,#c99a4b);color:#2b1a12;font-weight:700;box-shadow:0 3px 0 #7a5524,0 5px 10px #0006;transition:transform .1s}
+button:not(.book):active,.shot:active{transform:translateY(3px);box-shadow:none}
+button.ghost:not(.book){background:linear-gradient(#5a3a26,#3d2517);color:#f3e2bd;box-shadow:0 3px 0 #1d100a}
+button.book{transition:transform .28s ease}
+button.book.pulled{transform:translateY(-22px) scale(1.12);z-index:3}
+textarea{font:inherit;font-size:16px}
+#infoCover{display:block;max-height:40dvh;max-width:100%;margin:auto;box-shadow:0 8px 20px #0007}
+#infoCover[hidden]{display:none}
+dialog[open]{animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.flame,.sway,.glow{transform-box:fill-box;transform-origin:bottom center}
+.flame{animation:flame 1.3s ease-in-out infinite}
+.glow{transform-origin:center;animation:glow 2.1s ease-in-out infinite}
+.sway{animation:sway 5s ease-in-out infinite alternate}
+@keyframes flame{25%{transform:skewX(7deg) scaleY(1.1)}50%{transform:skewX(-3deg) scaleY(.92)}75%{transform:skewX(-7deg) scaleY(1.05)}}
+@keyframes glow{50%{opacity:.6;transform:scale(1.12)}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
